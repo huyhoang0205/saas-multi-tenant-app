@@ -16,27 +16,27 @@ import lombok.AllArgsConstructor;
 @AllArgsConstructor
 public class AuthenticationServiceImpl implements AuthenticationService {
 
-    private final AuthenticationManager authenticationManager;
-    private final JwtTokenService jwtTokenService;
+        private final AuthenticationManager authenticationManager;
+        private final JwtTokenService jwtTokenService;
 
-    @Override
-    public LoginResponse login(LoginRequest request) {
-        final Authentication authentication = this.authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(
-                        request.getUsername(),
-                        request.getPassword()));
+        @Override
+        public LoginResponse login(LoginRequest request) {
+                final Authentication authentication = this.authenticationManager.authenticate(
+                                new UsernamePasswordAuthenticationToken(
+                                                request.getUsername(),
+                                                request.getPassword()));
 
-        final User user = (User) authentication.getPrincipal();
+                final User user = (User) authentication.getPrincipal();
 
-        final String token = this.jwtTokenService.generateAccessToken(user.getTenantId(),
-                user.getId(),
-                user.getRole()
-                        .name());
-        final String tokenType = "Bearer";
+                final String token = this.jwtTokenService.generateAccessToken(user.getTenantId(),
+                                user.getId(),
+                                user.getRole()
+                                                .name());
+                final String tokenType = "Bearer";
 
-        return LoginResponse.builder()
-                .accessToken(token)
-                .tokenType(tokenType)
-                .build();
-    }
+                return LoginResponse.builder()
+                                .accessToken(token)
+                                .tokenType(tokenType)
+                                .build();
+        }
 }
