@@ -95,7 +95,7 @@ SERVER_PORT=8080
 
 ### 3️⃣ Khóa JWT (RSA)
 
-Ứng dụng cần cặp khóa tại `src/main/resources/certs/` (mặc định: `private_key.pem`, `public_key.pem`). Repo có thể đã chứa sẵn key mẫu; với môi trường thật, hãy tạo key mới theo hướng dẫn trong [docs/gen_public_private_key.md](docs/gen_public_private_key.md).
+Ứng dụng cần cặp khóa tại `src/main/resources/certs/` (mặc định: `private_key.pem`, `public_key.pem`). Repo đã chứa sẵn key mẫu; nếu muốn tạo cặp khóa mới, tham khảo hướng dẫn trong [docs/gen_public_private_key.md](docs/gen_public_private_key.md).
 
 Tùy chọn cấu hình qua biến môi trường:
 
